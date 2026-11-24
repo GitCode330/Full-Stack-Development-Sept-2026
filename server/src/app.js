@@ -3,6 +3,9 @@ const cors = require('cors');
 const helmet = require('helmet');
 const authRoutes = require('./routes/authRoutes');
 const errorHandler = require('./middleware/errorHandler');
+const roomRoutes = require('./routes/roomRoutes');
+const roomTypeRoutes = require('./routes/roomTypeRoutes');
+const bookingRoutes = require('./routes/bookingRoutes');
 
 const app = express();
 
@@ -28,6 +31,9 @@ app.get('/api/health', (req, res) => {
 
 // --- Application routes ---
 app.use('/api/auth', authRoutes);
+app.use('/api/rooms', roomRoutes);
+app.use('/api/roomtypes', roomTypeRoutes);
+app.use('/api/bookings', bookingRoutes);
 
 // --- 404 handler (after all routes) ---
 app.use((req, res) => {
