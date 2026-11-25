@@ -1,6 +1,6 @@
 const Room = require('../models/Room');
 const RoomType = require('../models/RoomType');
-const { findAvailableRoomIds } = require('../utils/availability');
+const { findBookedRoomIds } = require('../utils/availability');
 
 // GET /api/rooms?checkIn=YYYY-MM-DD&checkOut=YYYY-MM-DD&status=available
 async function listRooms(req, res, next) {
@@ -22,7 +22,7 @@ async function listRooms(req, res, next) {
         return res.status(400).json({ error: 'checkOut must be after checkIn' });
       }
 
-      const conflictedRoomIds = await findAvailableRoomIds(inDate, outDate);
+      const conflictedRoomIds = await findBookedRoomIds(inDate, outDate);
       filter._id = { $nin: conflictedRoomIds };
       // Only show rooms that are operationally available
       filter.status = filter.status || 'available';
