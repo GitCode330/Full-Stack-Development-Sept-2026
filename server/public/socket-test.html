@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Socket Test — Hotel Booking</title>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 20px; max-width: 800px; }
+    h1 { color: #333; }
+    .status { padding: 10px; border-radius: 5px; margin: 10px 0; font-weight: bold; }
+    .connected    { background: #d4edda; color: #155724; }
+    .disconnected { background: #f8d7da; color: #721c24; }
+    #events {
+      border: 1px solid #ccc;
+      padding: 10px;
+      height: 300px;
+      overflow-y: auto;
+      background: #f9f9f9;
+      font-family: monospace;
+      font-size: 13px;
+    }
+    .event { padding: 4px 0; border-bottom: 1px dashed #ddd; }
+    .event-booked      { color: #0a4d8c; }
+    .event-cancelled   { color: #8c0a0a; }
+    .event-status_changed { color: #8c640a; }
+    .time { color: #888; font-size: 11px; }
+  </style>
+</head>
+<body>
+  <h1>🔌 Socket Test Page</h1>
+  <p>Open this page in <strong>two browser windows</strong> side-by-side. Then make a booking via Postman/Invoke-RestMethod — both windows should update.</p>
+
+  <div id="status" class="status disconnected">Disconnected</div>
+
+  <h2>Events Received</h2>
+  <div id="events"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/socket-test.js"></script>
+</body>
+</html>

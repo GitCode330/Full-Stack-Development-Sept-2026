@@ -1,6 +1,7 @@
 const Booking = require('../models/Booking');
 const Room = require('../models/Room');
 const { isRoomAvailable } = require('../utils/availability');
+const { emitAvailabilityChanged } = require('../socket/socketHandler');
 
 const MS_PER_DAY = 1000 * 60 * 60 * 24;
 
@@ -66,6 +67,15 @@ async function createBooking(req, res, next) {
       { path: 'user', select: 'name email' },
     ]);
 
+    emitAvailabilityChanged({
+      roomId: room._id,
+      roomNumber: room.roomNumber,
+      event: 'booked',
+      bookingId: booking._id,
+      checkInDate: parsed.inDate.toISOString(),
+      checkOutDate: parsed.outDate.toISOString(),
+    });
+
     return res.status(201).json({ booking: populated });
   } catch (err) {
     next(err);
@@ -118,6 +128,15 @@ async function cancelBooking(req, res, next) {
 
     booking.status = 'cancelled';
     await booking.save();
+
+    emitAvailabilityChanged({
+      roomId: booking.room,
+      event: 'cancelled',
+      bookingId: booking._id,
+      checkInDate: booking.checkInDate.toISOString(),
+      checkOutDate: booking.checkOutDate.toISOString(),
+    });
+
     return res.json({ message: 'Booking cancelled', booking });
   } catch (err) {
     next(err);
@@ -151,6 +170,16 @@ async function updateBookingStatus(req, res, next) {
 
     booking.status = status;
     await booking.save();
+
+    emitAvailabilityChanged({
+      roomId: booking.room,
+      event: 'status_changed',
+      bookingId: booking._id,
+      status,
+      checkInDate: booking.checkInDate.toISOString(),
+      checkOutDate: booking.checkOutDate.toISOString(),
+    });
+
     return res.json({ booking });
   } catch (err) {
     next(err);

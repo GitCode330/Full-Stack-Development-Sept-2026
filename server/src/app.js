@@ -6,11 +6,19 @@ const errorHandler = require('./middleware/errorHandler');
 const roomRoutes = require('./routes/roomRoutes');
 const roomTypeRoutes = require('./routes/roomTypeRoutes');
 const bookingRoutes = require('./routes/bookingRoutes');
+const path = require('path');
 
 const app = express();
 
 // --- Security middleware ---
-app.use(helmet());                          // sets secure HTTP headers
+app.use(
+  helmet({
+    contentSecurityPolicy:
+      process.env.NODE_ENV === 'production'
+        ? undefined // use helmet's defaults in production
+        : false,    // disable CSP in dev (allows the test page's inline scripts)
+  })
+);
 app.use(cors({
   origin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
   credentials: true,
@@ -28,6 +36,9 @@ app.get('/api/health', (req, res) => {
     env: process.env.NODE_ENV || 'development',
   });
 });
+
+// Serve static files (for the socket test page)
+app.use(express.static(path.join(__dirname, '..', 'public')));
 
 // --- Application routes ---
 app.use('/api/auth', authRoutes);
