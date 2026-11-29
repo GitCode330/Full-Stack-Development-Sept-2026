@@ -9,12 +9,12 @@ function parseDates(checkIn, checkOut) {
   const inDate = new Date(checkIn);
   const outDate = new Date(checkOut);
   if (isNaN(inDate) || isNaN(outDate)) return { error: 'Invalid date format. Use YYYY-MM-DD.' };
-  if (outDate <= inDate) return { error: 'checkOutDate must be after checkInDate' };
+  if (outDate <= inDate) return { error: 'Check out date must be after check in date' };
 
   // Disallow past check-in
   const today = new Date();
   today.setHours(0, 0, 0, 0);
-  if (inDate < today) return { error: 'checkInDate cannot be in the past' };
+  if (inDate < today) return { error: 'Check in date cannot be in the past' };
 
   return { inDate, outDate };
 }

@@ -15,7 +15,9 @@ export default function Navbar() {
       <Link to="/" style={styles.brand}>🏨 Hotel Booking</Link>
       <div style={styles.links}>
         <NavLink to="/" style={navLinkStyle}>Home</NavLink>
-        {user && <NavLink to="/my-bookings" style={navLinkStyle}>My Bookings</NavLink>}
+        {user && user.role !== 'admin' && (
+        <NavLink to="/my-bookings" style={navLinkStyle}>My Bookings</NavLink>
+        )}
         {user?.role === 'admin' && (
           <NavLink to="/admin" style={navLinkStyle}>Admin</NavLink>
         )}

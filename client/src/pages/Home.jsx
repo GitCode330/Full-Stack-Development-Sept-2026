@@ -107,6 +107,22 @@ export default function Home() {
         </div>
       )}
 
+      <div style={{ marginTop: 24, marginBottom: 12 }}>
+        <h2 style={{ margin: 0, fontSize: 20 }}>
+          Available Rooms
+          {!loading && visibleRooms.length > 0 && (
+            <span style={{ color: '#666', fontSize: 14, fontWeight: 'normal', marginLeft: 8 }}>
+              ({visibleRooms.length} found)
+            </span>
+          )}
+        </h2>
+        {filters.checkIn && filters.checkOut && (
+          <p style={{ color: '#666', fontSize: 13, margin: '4px 0 0' }}>
+           Available for {new Date(filters.checkIn).toLocaleDateString()} → {new Date(filters.checkOut).toLocaleDateString()}
+         </p>
+        )}
+      </div>
+
       <div style={styles.grid}>
         {visibleRooms.map((room) => (
           <RoomCard key={room._id} room={room} onBook={handleBook} />

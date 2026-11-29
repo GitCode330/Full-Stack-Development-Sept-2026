@@ -19,7 +19,7 @@ async function listRooms(req, res, next) {
         return res.status(400).json({ error: 'Invalid date format. Use YYYY-MM-DD.' });
       }
       if (outDate <= inDate) {
-        return res.status(400).json({ error: 'checkOut must be after checkIn' });
+        return res.status(400).json({ error: 'Check out date must be after check in date' });
       }
 
       const conflictedRoomIds = await findBookedRoomIds(inDate, outDate);
