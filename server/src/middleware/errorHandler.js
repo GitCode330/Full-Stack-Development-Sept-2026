@@ -5,6 +5,10 @@
 function errorHandler(err, req, res, _next) {
   console.error('❌ Error:', err.message);
 
+  if (process.env.NODE_ENV !== 'test') {
+    console.error('❌ Error:', err.message);
+  }
+
   // Mongoose validation errors
   if (err.name === 'ValidationError') {
     const fields = Object.keys(err.errors).reduce((acc, k) => {

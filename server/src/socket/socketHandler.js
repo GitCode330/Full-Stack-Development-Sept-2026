@@ -46,7 +46,9 @@ function initSocket(server) {
  */
 function emitAvailabilityChanged(payload) {
   if (!io) {
-    console.warn('⚠️ Socket.io not initialised; skipping emit');
+    if (process.env.NODE_ENV !== 'test') {
+      console.warn('⚠️ Socket.io not initialised; skipping emit');
+    }
     return;
   }
   io.to('availability').emit('availability:updated', {
