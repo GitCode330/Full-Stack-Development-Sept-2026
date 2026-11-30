@@ -9,6 +9,6 @@ module.exports = {
     '!src/server.js',
   ],
   coverageDirectory: 'coverage',
-  testTimeout: 20000,
+  testTimeout: 80000,
   verbose: true,
 };

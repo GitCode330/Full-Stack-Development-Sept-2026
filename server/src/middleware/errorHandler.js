@@ -3,7 +3,6 @@
  * which lands here. Produces a consistent JSON error shape.
  */
 function errorHandler(err, req, res, _next) {
-  console.error('❌ Error:', err.message);
 
   if (process.env.NODE_ENV !== 'test') {
     console.error('❌ Error:', err.message);
