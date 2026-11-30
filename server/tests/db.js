@@ -3,7 +3,7 @@ const mongoose = require('mongoose');
 function uniqueDbUri() {
   const suffix =
     process.env.JEST_WORKER_ID || Math.floor(Math.random() * 1000000);
-  return `mongodb://localhost:27017/hotel_booking_test_${suffix}`;
+  return `mongodb://localhost:27018/hotel_booking_test_${suffix}`;
 }
 
 async function connect() {
