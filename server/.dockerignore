@@ -1,0 +1,7 @@
+node_modules
+coverage
+tests
+.env
+.git
+.env.example
+*.md
