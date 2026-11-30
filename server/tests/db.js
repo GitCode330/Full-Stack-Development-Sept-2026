@@ -1,9 +1,9 @@
 const mongoose = require('mongoose');
 
 function uniqueDbUri() {
-  const suffix =
-    process.env.JEST_WORKER_ID || Math.floor(Math.random() * 1000000);
-  return `mongodb://localhost:27018/hotel_booking_test_${suffix}`;
+  const host = process.env.TEST_DB_URI || 'mongodb://localhost:27018';
+  const suffix = process.env.JEST_WORKER_ID || Math.floor(Math.random() * 1000000);
+  return `${host}/hotel_booking_test_${suffix}`;
 }
 
 async function connect() {
